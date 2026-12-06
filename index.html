@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPS Tester — Official Download</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Верхняя панель в стиле Apple */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: 980px;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            color: var(--text-secondary);
+        }
+
+        .nav-links span {
+            cursor: default;
+            transition: color 0.2s;
+        }
+
+        .nav-links span:hover {
+            color: var(--text-primary);
+        }
+
+        /* Главный экран (Hero Section) */
+        .hero {
+            min-height: 85vh;
+            padding: 120px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+        }
+
+        .eyebrow {
+            font-size: 17px;
+            font-weight: 600;
+            color: #bf4800;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        h1 {
+            font-size: clamp(44px, 7vw, 72px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.05;
+            margin-bottom: 14px;
+            opacity: 0;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+        }
+
+        .subtitle {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+
+        /* Кнопки Apple */
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-blue-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            color: var(--accent-blue);
+            font-size: 17px;
+            text-decoration: none;
+            padding: 12px 16px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-secondary:hover {
+            text-decoration: underline;
+        }
+
+        /* Карточка превью */
+        .showcase {
+            margin-top: 56px;
+            width: 100%;
+            max-width: 720px;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 40px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            opacity: 0;
+            animation: scaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .showcase-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .cps-display {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .showcase-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* Секция особенностей */
+        .features {
+            max-width: 980px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 32px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        /* Футер в стиле Apple */
+        footer {
+            background: var(--bg-secondary);
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Анимации */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="nav-logo">CPS Tester</div>
+            <div class="nav-links">
+                <span>Overview</span>
+                <span>Features</span>
+                <span>Specs</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">New Release</div>
+        <h1>CPS Tester</h1>
+        <p class="subtitle">Precision click speed measurement. Built for ultimate accuracy.</p>
+        
+        <div class="cta-group">
+            <a href="https://drive.google.com/file/d/1Tq1CSJxMT_8jbUjwYxpoSGPe8qOTwgHq/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-primary">Download</a>
+            <a href="#features" class="btn-secondary">Learn more &rsaquo;</a>
+        </div>
+
+        <div class="showcase">
+            <div class="showcase-title">Real-time Engine</div>
+            <div class="cps-display">14.8 CPS</div>
+            <div class="showcase-desc">Zero input lag. Instant millisecond response tracking.</div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="card">
+            <h3>Millisecond Precision</h3>
+            <p>Captures every single click without delay, giving you true competitive statistics.</p>
+        </div>
+        <div class="card">
+            <h3>Lightweight Design</h3>
+            <p>Minimal resource usage so your system stays fast and responsive during tests.</p>
+        </div>
+        <div class="card">
+            <h3>Ready Out of the Box</h3>
+            <p>No complex setup required. Just download, launch, and start testing your speed.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2026 CPS Tester. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
